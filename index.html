@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>青简·观澜</title>
+<meta name="theme-color" content="#FAF8F2">
+<meta name="description" content="考研政治 · 青简观澜 · 澜图 歧路 语料 时政 演练 复盘">
+<style>
+:root{
+--paper:#FAF8F2;--card:#FFFDF8;--ink:#333B38;--sub:#8C8B80;--line:#E8E2D4;
+--dai:#2E4A46;--dai2:#3A5F58;--sha:#A8453A;--shaL:#F4E8E3;--wash:#F5F2E9;
+--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+.serif{font-family:var(--serif)}
+
+/* ---------- 头部 ---------- */
+.hd{padding:16px 16px 0}
+.hd-top{display:flex;align-items:flex-start}
+.hd-t{font-family:var(--serif);font-size:22px;letter-spacing:4px;color:var(--dai);line-height:1.25}
+.hd-t s{text-decoration:none;color:var(--sha);opacity:.75;font-size:17px;letter-spacing:0;margin:0 3px}
+.hd-s{font-size:10.5px;color:var(--sub);letter-spacing:2.5px;margin-top:5px}
+.hd-more{margin-left:auto;flex:0 0 auto;width:32px;height:32px;border:1px solid var(--line);background:transparent;
+border-radius:50%;color:var(--sub);font-size:15px;line-height:1;cursor:pointer;margin-top:2px}
+.hd-line{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--sub);margin-top:11px;letter-spacing:.5px}
+.hd-line i{font-style:normal;color:var(--dai);font-weight:600}
+.seals{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+
+/* ---------- 印章 ---------- */
+.seal{display:inline-block;font-family:var(--serif);font-size:10.5px;color:var(--sha);border:1px solid var(--sha);
+border-radius:2px;padding:1px 4px;letter-spacing:3px;transform:rotate(-2.5deg);opacity:.88;line-height:1.5}
+.seal.big{font-size:12px;padding:4px 7px;letter-spacing:4px}
+
+/* ---------- 标签栏 ---------- */
+.tabs{position:sticky;top:0;z-index:30;display:flex;margin-top:13px;
+background:rgba(250,248,242,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+border-bottom:1px solid var(--line)}
+.tab{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:12px;letter-spacing:1px;color:#95948A;
+padding:11px 0 9px;position:relative;cursor:pointer}
+.tab.on{color:var(--dai)}
+.tab.on:after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+width:16px;height:2px;background:var(--sha);border-radius:2px}
+
+/* ---------- 主体 ---------- */
+main{padding:14px 16px 96px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px 15px;margin-bottom:12px;position:relative}
+.card:before{content:"";position:absolute;left:15px;top:-1px;width:22px;height:2px;background:var(--sha);opacity:.6;border-radius:0 0 2px 2px}
+.ct{font-family:var(--serif);font-size:16px;letter-spacing:1.5px;color:var(--dai);line-height:1.5}
+.cs{font-size:10.5px;color:var(--sub);letter-spacing:1.2px;margin-top:3px}
+.hr{height:1px;background:var(--line);margin:13px 0}
+.muted{color:var(--sub);font-size:12px;line-height:1.8}
+
+/* ---------- 按钮 ---------- */
+.btn{font:inherit;font-size:12.5px;border-radius:7px;border:1px solid var(--line);background:var(--card);
+color:#404744;padding:8px 13px;cursor:pointer;letter-spacing:.5px;transition:.15s}
+.btn:active{transform:scale(.985)}
+.btn.pri{background:var(--dai);color:#F7F5ED;border-color:var(--dai)}
+.btn.sha{color:var(--sha);border-color:#E7CFC7;background:#FCF7F4}
+.btn.sm{font-size:11.5px;padding:5px 10px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- 时间轴 ---------- */
+.tl{position:relative;margin-top:16px;padding-left:20px}
+.tl:before{content:"";position:absolute;left:5px;top:5px;bottom:14px;width:1px;background:linear-gradient(#D9D3C3,#D9D3C3 92%,transparent)}
+.tn{position:relative;margin-bottom:11px}
+.tn:before{content:"";position:absolute;left:-19px;top:9px;width:8px;height:8px;border-radius:50%;
+background:var(--card);border:1.5px solid var(--dai);transition:.2s}
+.tn.done:before{background:var(--dai)}
+.tn-h{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:2px 0}
+.tn-h:active{opacity:.7}
+.tn-y{font-family:var(--serif);font-size:13.5px;color:var(--dai);letter-spacing:1px;flex:0 0 auto}
+.tn-e{font-size:12.8px;color:#4A504C;line-height:1.6;flex:1;min-width:0}
+.tn-c{flex:0 0 auto;font-size:9px;line-height:1;color:#CBC4B3;padding-left:7px;transition:transform .18s}
+.tn-h:active .tn-c{color:#A8A090}
+.tiph{font-size:10px;color:#BBB4A4;letter-spacing:.4px;margin-top:5px}
+.tn-b{margin-top:7px;padding:10px 12px;background:var(--wash);border-radius:7px;font-size:12.5px;line-height:1.85;color:#4E5451}
+.tn-b b{font-weight:600;color:var(--dai)}
+.tn-b .kw{display:inline-block;font-size:10.5px;color:var(--dai2);background:#EDF1EC;border-radius:3px;
+padding:1px 5px;margin:2px 4px 2px 0;letter-spacing:.5px}
+.tn-b .mix{color:var(--sha);font-size:11.5px;line-height:1.75;margin-top:7px;display:block}
+
+/* ---------- 辨析卡 ---------- */
+.dc{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:15px;margin-bottom:12px;position:relative}
+.dc-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dc-ab{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:17px;letter-spacing:1px;color:var(--dai)}
+.dc-ab em{font-style:normal;color:var(--sha);font-size:12px;letter-spacing:0;padding:0 2px}
+.dc-n{font-size:10px;color:#B5B4A8;letter-spacing:1px}
+.dc-f{font-size:12.8px;line-height:1.9;color:#454B47;margin-top:2px}
+.dc-f dt{font-size:11px;color:var(--sub);letter-spacing:1px;margin-top:10px}
+.dc-f dd{margin:2px 0 0}
+.keyline{margin-top:12px;padding:9px 11px;background:#FBF3EE;border-left:2px solid var(--sha);border-radius:0 6px 6px 0;
+font-size:12.5px;line-height:1.8;color:#7A3A30}
+.quiz{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:12.8px;line-height:1.75;color:#454B47;
+background:var(--card);border:1px solid var(--line);border-radius:7px;padding:9px 11px;margin-bottom:6px;cursor:pointer}
+.opt:active{background:var(--wash)}
+.opt.right{border-color:#B9CBBF;background:#EFF4EF}
+.opt.wrong{border-color:#E0B9AE;background:var(--shaL)}
+.tag{display:inline-block;font-size:10px;color:var(--sha);background:var(--shaL);border-radius:3px;padding:1px 5px;margin:2px 4px 0 0}
+
+/* ---------- 语料 ---------- */
+.blank{width:100%;font:inherit;font-size:12.8px;line-height:1.8;color:var(--ink);background:#FCFBF6;
+border:1px solid var(--line);border-radius:7px;padding:10px 11px;resize:vertical;min-height:74px;outline:none}
+.blank:focus{border-color:#C9D5CB;background:#FEFDFA}
+.mask{background:var(--wash);border-radius:6px;padding:10px 12px;font-size:12.8px;line-height:1.9;color:#3E4541}
+.mz{color:transparent;border-bottom:1.5px solid #CFC7B2;padding:0 5px;margin:0 1px;
+cursor:pointer;user-select:none;transition:.18s}
+.mz.open{color:inherit;border-bottom-color:transparent;background:#EDF1EC;border-radius:3px}
+
+/* ---------- 时政 ---------- */
+.nw{border-bottom:1px dashed var(--line);padding:10px 0}
+.nw:last-child{border-bottom:0}
+.nw-m{font-family:var(--serif);font-size:12px;color:var(--dai);letter-spacing:1px}
+.nw-t{font-size:13.5px;color:#3E4541;margin-top:2px}
+.nw-k{font-size:11px;color:var(--sub);margin-top:4px}
+.nw-k em{font-style:normal;color:var(--dai2);background:#EDF1EC;border-radius:3px;padding:1px 5px;margin-right:5px}
+
+/* ---------- 卷索引 ---------- */
+.juan{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.juan:last-child{border-bottom:0}
+.juan-n{font-family:var(--serif);font-size:13.5px;color:var(--dai);letter-spacing:1px;flex:0 0 auto;min-width:96px}
+.juan-s{font-size:10.5px;color:var(--sub);flex:1}
+.juan-s b{font-weight:600;color:var(--dai2)}
+.juan-g{width:52px;flex:0 0 auto;text-align:right;font-size:11px;color:#B5B4A8;letter-spacing:.5px}
+.juan.off .juan-n{color:#A9A89C}
+.juan.off .juan-g{color:#CFCEC2}
+
+/* ---------- 复盘 ---------- */
+.plan{border:1px solid #DCD5C4;border-radius:9px;padding:14px 15px;background:linear-gradient(#FEFCF6,#FBF8EE)}
+.plan-l{font-family:var(--serif);font-size:12px;color:var(--sub);letter-spacing:1.5px}
+.plan-v{font-size:13px;line-height:1.8;color:#3E4541;margin:2px 0 11px}
+.plan-v:last-child{margin-bottom:0}
+.fixbar{display:flex;align-items:center;gap:8px;padding:10px 13px;background:#FBF5F1;border:1px solid #EBD9D0;
+border-radius:8px;font-size:12.5px;color:#7A3A30;margin-bottom:12px;line-height:1.7}
+.fixbar b{font-family:var(--serif);font-size:11px;color:var(--sha);letter-spacing:2px;flex:0 0 auto}
+
+/* ---------- 弹层 ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet-mask{position:absolute;inset:0;background:rgba(45,50,47,.32)}
+.sheet-bd{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow-y:auto;
+background:var(--paper);border-radius:14px 14px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));
+-webkit-overflow-scrolling:touch}
+.sheet-h{display:flex;align-items:center;margin-bottom:12px}
+.sheet-h b{font-family:var(--serif);font-size:15px;letter-spacing:2px;color:var(--dai)}
+.sheet-h button{margin-left:auto;border:0;background:none;font-size:19px;color:var(--sub);line-height:1;cursor:pointer;padding:0 2px}
+.search{width:100%;font:inherit;font-size:13px;padding:9px 11px;border:1px solid var(--line);border-radius:7px;
+background:#FCFBF6;outline:none;margin-bottom:10px}
+.res{padding:9px 2px;border-bottom:1px dashed var(--line);font-size:12.8px;cursor:pointer;line-height:1.7}
+.res em{font-style:normal;font-size:10px;color:var(--sub);margin-right:6px}
+.chk{display:flex;gap:8px;font-size:12.4px;line-height:1.75;padding:7px 0;border-bottom:1px dashed var(--line)}
+.chk i{font-style:normal;flex:0 0 auto;font-size:11px}
+.chk.ok i{color:#5C7F63}
+.chk.no i{color:var(--sha)}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(6px);z-index:90;
+background:#2E4A46;color:#F7F5ED;font-size:12.5px;padding:9px 16px;border-radius:6px;
+opacity:0;transition:.22s;pointer-events:none;max-width:80vw;text-align:center;line-height:1.6}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.empty{text-align:center;color:var(--sub);font-size:12px;padding:22px 0;line-height:1.9}
+
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="hd-top">
+    <div>
+      <div class="hd-t">青简<s>·</s>观澜</div>
+      <div class="hd-s">考 研 政 治 · 澄 明 而 后 理 见</div>
+    </div>
+    <button class="hd-more" id="more" aria-label="更多">⋯</button>
+  </div>
+  <div class="hd-line">澄明度 <i id="clr">0</i> · 今日观澜 <i id="due">0</i> 张 · 混淆 <i id="dnum">0</i> 组</div>
+  <div class="seals" id="seals"></div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-v="lantu">澜图</button>
+  <button class="tab" data-v="qilu">歧路</button>
+  <button class="tab" data-v="yuliao">语料</button>
+  <button class="tab" data-v="shizheng">时政</button>
+  <button class="tab" data-v="yanlian">演练</button>
+  <button class="tab" data-v="fupan">复盘</button>
+</nav>
+
+<main id="view"></main>
+
+<div class="sheet" id="sheet">
+  <div class="sheet-mask" data-close="1"></div>
+  <div class="sheet-bd" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 五卷 ============ */
+var JUAN = [
+  {id:'mao',  name:'马原卷'},
+  {id:'shi',  name:'史纲卷'},
+  {id:'mao2', name:'毛中特与新思想卷'},
+  {id:'si',   name:'思修法基卷'},
+  {id:'news', name:'时政观潮卷'}
+];
+
+/* ============ 澜图 · 时间轴样卡 ============ */
+var TL = [{
+  id:'tl_shitu',
+  juan:'史纲卷',
+  title:'土地政策',
+  sub:'1947 → 1978 · 四次转身',
+  nodes:[
+    {y:'1947', e:'《中国土地法大纲》',
+     pos:'解放战争时期，在解放区废除封建性及半封建性剥削的土地制度，实行耕者有其田。',
+     kw:['耕者有其田','平分土地','解放区'],
+     mix:'和 1950 年那个不是一回事：1947 在解放区、按人口平分；1950 在全国、保存富农经济。'},
+    {y:'1950', e:'《中华人民共和国土地改革法》',
+     pos:'新中国成立后，废除地主阶级封建剥削的土地所有制，实行农民的土地所有制。',
+     kw:['农民土地所有制','保存富农经济','全国范围'],
+     mix:'土改完成后的结果是「农民土地所有制」，不是「集体所有制」——这一层最容易提前。'},
+    {y:'1953—1956', e:'农业合作化',
+     pos:'经互助组、初级社到高级社，把个体农民所有制改造为集体所有制。',
+     kw:['个体→集体','社会主义改造','高级社'],
+     mix:'这一步改的是「所有制性质」，不是经营方式；和 1978 年那次性质完全不同。'},
+    {y:'1978 后', e:'家庭联产承包责任制',
+     pos:'集体所有、家庭承包经营，土地所有权与经营权分离。',
+     kw:['两权分离','包产到户','集体所有不变'],
+     mix:'变的是经营方式，不是所有制——「集体所有」这四个字一步没动。'}
+  ]
+}];
+
+/* ============ 歧路 · 易混辨析 ============ */
+var DIFFS = [
+  {
+    id:'d_genben',
+    juan:'马原卷',
+    a:'根本', b:'基本',
+    dim:'地位与程度：「根本」指最本质的决定性因素，「基本」指主要框架与大体定位。',
+    pit:'帽子题最爱在这里换词。「根本任务 / 根本目的 / 根本动力」是一组，「基本矛盾 / 基本国情 / 基本路线 / 基本经济制度」是另一组，互换即错。',
+    key:'根本问「凭什么」，基本问「大体是什么」。',
+    sig:'看到「根本原因 / 根本动力 / 根本目的」，找最深层的决定因素；看到「基本国情 / 基本路线 / 基本矛盾」，找框架性、长期性的表述。',
+    tag:['帽子题','根本基本混淆'],
+    quiz:{
+      q:'三句里有一句把「基本」用错了，点它',
+      opts:[
+        '生产力与生产关系、经济基础与上层建筑的矛盾，是社会的基本矛盾。',
+        '我国仍处于并将长期处于社会主义初级阶段，这是我国的基本国情。',
+        '社会主要矛盾的变化，意味着我国的基本国情已经发生根本变化。'
+      ],
+      bad:2,
+      why:'主要矛盾变了，但「两个没有变」：基本国情没变、国际地位没变。把「基本国情」说成「根本变化」，正是这个坑。'
+    }
+  },
+  {
+    id:'d_jueding',
+    juan:'马原卷',
+    a:'决定', b:'动力',
+    dim:'作用方式：「决定」是 A 生出 B、A 是 B 的根据；「动力」是推动事物向前运动的力量。',
+    pit:'社会基本矛盾是「根本动力」，改革是「直接动力」，人民群众是「决定力量」。把改革的定位说成「根本动力」，是最高频的错法。',
+    key:'决定看「谁生谁」，动力看「谁推谁」。',
+    sig:'见「决定作用」找基础与根据（生产力决定生产关系、经济基础决定上层建筑）；见「动力」找推动者（矛盾、改革、创新、人民群众）。',
+    tag:['决定动力混淆'],
+    quiz:{
+      q:'三句里有一句把「动力」用错了，点它',
+      opts:[
+        '经济基础决定上层建筑，上层建筑反作用于经济基础。',
+        '改革是社会主义社会发展的根本动力。',
+        '社会基本矛盾是社会发展的根本动力。'
+      ],
+      bad:1,
+      why:'改革是社会主义社会发展的「直接动力」；「根本动力」属于社会基本矛盾。两个都叫动力，但不是同一层。'
+    }
+  },
+  {
+    id:'d_biaozhi',
+    juan:'史纲卷',
+    a:'标志', b:'开端',
+    dim:'事件定位：「开端」是某过程的起点；「标志」是某状态正式确立的界标。',
+    pit:'五四运动是「新民主主义革命的开端」，不是标志；中共一大「标志着中国共产党成立」。辛亥革命推翻清王朝、结束君主专制，但半殖民地半封建社会的结束在 1949 年。',
+    key:'开端看「从这开始」，标志看「从这算数」。',
+    sig:'问「标志着」找确立、完成的事件；问「开端 / 起点」找最早的那一件。',
+    tag:['时间错位'],
+    quiz:{
+      q:'三句里有一句把事件定位弄错了，点它',
+      opts:[
+        '五四运动是中国新民主主义革命的开端。',
+        '中共一大的召开，标志着中国共产党的成立。',
+        '辛亥革命标志着中国半殖民地半封建社会的结束。'
+      ],
+      bad:2,
+      why:'辛亥革命推翻的是清王朝和两千多年君主专制；半殖民地半封建社会结束于 1949 年新中国成立。'
+    }
+  }
+];
+
+/* ============ 语料 · 原理触发词典 ============ */
+var CORPUS = [{
+  id:'c_shijian',
+  juan:'马原卷',
+  title:'实践与认识',
+  sig:'材料里出现「试点 / 先行先试 / 摸着石头过河 / 总结经验 / 上升为制度 / 理论指导实践 / 在实践中检验」这类词。',
+  princ:'实践是认识的基础：实践是认识的来源、动力、目的和检验标准；认识对实践具有反作用，正确认识指导实践走向成功，错误认识把实践引向歧途。',
+  quote:'实践是认识的来源、动力、目的和检验真理的唯一标准；认识的根本任务是经过感性认识上升到理性认识，再用理性认识指导实践。',
+  edge:'不能说「认识决定实践」；也不能把「实践决定认识」讲成「实践万能」——理论脱离实际会变成教条，实践拒绝理论会变成盲动。',
+  mask:['来源','动力','目的','检验标准','感性认识','理性认识']
+}];
+
+/* ============ 时政 · 观潮占位 ============ */
+var NEWS = [{
+  id:'n_202612',
+  month:'2026-12',
+  topic:'中央经济工作会议（占位条目）',
+  kw:['稳中求进','扩大内需','高质量发展'],
+  back:'马原卷 · 矛盾分析法',
+  note:'首版占位示例，具体提法与数据以官方通稿为准；通稿发布后按月归入观潮，只留一条，不做大库。'
+}];
+
+/* ============ 演练 · 主观题骨架 ============ */
+var DRILLS = [{
+  id:'q_shidian',
+  juan:'马原卷',
+  title:'试点—总结—推广',
+  stem:'结合材料，运用实践与认识的辩证关系原理，说明为什么「试点—总结—推广」是我国推进改革的重要方法。',
+  corpus:'c_shijian',
+  steps:[
+    {k:'审设问', h:'范围＝实践与认识；任务＝分析说明；要求＝结合材料。先写清「问什么、用什么、怎么答」。'},
+    {k:'定位原理', h:'实践决定认识（来源 / 动力 / 目的 / 检验标准）＋ 认识反作用于实践。'},
+    {k:'结合材料', h:'试点＝实践探索；总结＝感性上升到理性；推广＝理性认识回到实践。三步要一句一句对上材料。'},
+    {k:'结论升华', h:'坚持实践第一，敢于试错；同时重视把经验上升为理论，用理论指导更大范围的实践。'}
+  ]
+}];
+
+</script>
+<script>
+/* ================= 基础 ================= */
+var KEY = 'qingjian_guanlan_v1';
+var open = {};   /* 辨析卡展开态 */
+var qz = {};     /* 辨析作答态 */
+var VIEW = 'lantu';
+
+function pad(n){ return n<10?'0'+n:''+n; }
+function today(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function addDays(s,n){ var d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n);
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function weekKey(s){
+  var d=new Date(s+'T00:00:00'); var t=new Date(d.getTime());
+  t.setDate(t.getDate()+3-((t.getDay()+6)%7));
+  var w1=new Date(t.getFullYear(),0,4);
+  var n=1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7);
+  return t.getFullYear()+'-W'+pad(n);
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* ================= 状态 ================= */
+function blank(){
+  return {v:1,clr:0,stamps:{},tlDone:{},diffDone:{},conf:{},corpusDone:{},
+          news:[],drill:{},log:{},plan:null,bandage:{}};
+}
+function load(){
+  try{
+    var o=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!o||typeof o!=='object') return blank();
+    var b=blank();
+    for(var k in b){ if(o[k]===undefined) o[k]=b[k]; }
+    ['stamps','tlDone','diffDone','conf','corpusDone','drill','log','bandage'].forEach(function(k){
+      if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])) o[k]=b[k];
+    });
+    if(!Array.isArray(o.news)) o.news=[];
+    return o;
+  }catch(e){ return blank(); }
+}
+var S = load();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ alert('浏览器拦住了本地存储，先导出备份。'); } }
+
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('on'); },1900);
+}
+function stamp(name,n){
+  S.stamps[name]=(S.stamps[name]||0)+1;
+  save();
+  paintHead();
+  toast('盖印 · '+name+'（+'+n+' 澄明）');
+}
+function dueList(){
+  var t=today();
+  return DIFFS.filter(function(d){ var r=S.diffDone[d.id]; return r&&r.next&&r.next<=t; });
+}
+function deltasOf(day){
+  var lg=S.log[day]||{n:0}; return lg;
+}
+function markDay(){
+  var t=today(); S.log[t]=S.log[t]||{n:0}; S.log[t].n++;
+}
+
+/* ================= 头部 ================= */
+function paintHead(){
+  var due=dueList().length;
+  document.getElementById('clr').textContent=S.clr;
+  document.getElementById('due').textContent=due;
+  document.getElementById('dnum').textContent=Object.keys(S.conf).length;
+  var names=Object.keys(S.stamps).filter(function(k){return S.stamps[k]>0;});
+  var box=document.getElementById('seals');
+  if(!names.length){
+    box.innerHTML='<span style="font-size:10px;color:#B5B4A8;letter-spacing:.5px">印章待盖 · 完成一次辨析、一段默写、一个节点回忆</span>';
+  }else{
+    box.innerHTML=names.map(function(n){ return '<span class="seal">'+n+' ×'+S.stamps[n]+'</span>'; }).join('');
+  }
+}
+
+/* ================= 澜图 ================= */
+function tlCard(t){
+  var h='<div class="card"><div class="ct">'+esc(t.title)+'</div>'+
+    '<div class="cs">'+esc(t.juan)+' · '+esc(t.sub)+'</div>'+
+    '<div class="tiph">点节点展开定位与易混 · 再点收起</div><div class="tl">';
+  t.nodes.forEach(function(n,i){
+    var k=t.id+'_'+i, done=!!S.tlDone[k], op=open[k];
+    h+='<div class="tn'+(done?' done':'')+'">'+
+        '<div class="tn-h" data-act="tn" data-k="'+k+'">'+
+          '<span class="tn-y">'+esc(n.y)+'</span>'+
+          '<span class="tn-e">'+esc(n.e)+'</span>'+
+          '<span class="tn-c">'+(op?'▴':'▾')+'</span></div>';
+    if(op){
+      h+='<div class="tn-b"><b>一句话定位</b><br>'+esc(n.pos)+'<br>'+
+        '<div style="margin-top:7px">'+n.kw.map(function(k2){return '<span class="kw">'+esc(k2)+'</span>';}).join('')+'</div>'+
+        '<span class="mix">易混 · '+esc(n.mix)+'</span>';
+      if(!done){
+        h+='<div class="row" style="margin-top:9px"><button class="btn sm" data-act="tlDone" data-k="'+k+'">记住了 · +1 澄明</button></div>';
+      }else{
+        h+='<div style="margin-top:9px"><span class="seal">理脉</span></div>';
+      }
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  return h+'</div></div>';
+}
+
+function juanCard(){
+  var cnt={};
+  TL.forEach(function(t){ cnt[t.juan]=(cnt[t.juan]||0)+1; });
+  DIFFS.forEach(function(d){ cnt[d.juan]=(cnt[d.juan]||0)+1; });
+  CORPUS.forEach(function(c){ cnt[c.juan]=(cnt[c.juan]||0)+1; });
+  DRILLS.forEach(function(x){ cnt[x.juan]=(cnt[x.juan]||0)+1; });
+  var allNews=1+S.news.length; cnt['时政观潮卷']=allNews;
+  var h='<div class="card"><div class="ct">五卷</div>'+
+    '<div class="cs">首版只立卷，不建空房间</div><div style="margin-top:6px">';
+  JUAN.forEach(function(j){
+    var n=cnt[j.name]||0;
+    h+='<div class="juan'+(n?'':' off')+'" data-act="juan" data-n="'+esc(j.name)+'">'+
+        '<span class="juan-n">'+esc(j.name)+'</span>'+
+        '<span class="juan-s">'+(n?'<b>样卡 '+n+'</b> · 已开卷':'待开卷 · 只有空位')+'</span>'+
+        '<span class="juan-g">'+(n?'入卷 ›':'')+'</span></div>';
+  });
+  return h+'</div></div>';
+}
+
+function viewLantu(){
+  var h='';
+  if(S.plan){
+    h+='<div class="fixbar"><b>本周只修</b><span>'+esc(S.plan.fix)+'</span></div>';
+  }
+  var due=dueList().length;
+  if(due){
+    h+='<div class="card" style="padding:13px 15px"><div class="row" style="justify-content:space-between;align-items:center">'+
+       '<div><div class="ct" style="font-size:14px">观澜待办</div>'+
+       '<div class="cs">'+due+' 张到期 · 上一次错在这里</div></div>'+
+       '<button class="btn pri sm" data-act="goq">去过一遍</button></div></div>';
+  }
+  TL.forEach(function(t){ h+=tlCard(t); });
+  h+=juanCard();
+  h+='<div class="muted" style="padding:2px 4px 0">澄明度只由三件事加：辨析纠正、语料默写、节点回忆。断了就顺延，不扣分。</div>';
+  return h;
+}
+
+/* ================= 歧路 ================= */
+function quizHTML(d){
+  var q=qz[d.id];
+  var h='<div class="quiz"><div class="cs" style="margin-bottom:8px">三选一找茬 · '+esc(d.quiz.q)+'</div>';
+  d.quiz.opts.forEach(function(o,i){
+    var cls='', mark='';
+    if(q){
+      if(i===d.quiz.bad){ cls=' wrong'; mark=' <span style="font-size:10px;color:#A8453A">← 问题在这</span>'; }
+      else if(i===q.picked){ cls=''; mark=' <span style="font-size:10px;color:#8C8B80">← 你选的</span>'; }
+    }
+    h+='<button class="opt'+cls+'" data-act="pick" data-id="'+d.id+'" data-i="'+i+'"'+(q?' disabled':'')+'>'
+      +esc(o)+mark+'</button>';
+  });
+  if(q){
+    h+='<div class="keyline">'+esc(d.quiz.why)+'</div>';
+    if(q.picked!==d.quiz.bad){
+      h+='<div class="row" style="margin-top:8px"><button class="btn sha sm" data-act="retry" data-id="'+d.id+'">再试一次</button></div>';
+    }
+  }
+  h+='</div>';
+  return h;
+}
+
+function diffCard(d){
+  var op=open[d.id];
+  var h='<div class="dc" data-did="'+d.id+'"><div class="dc-h"><div class="dc-ab">'+esc(d.a)+'<em>／</em>'+esc(d.b)+'</div>'+
+    '<span class="dc-n">'+esc(d.juan)+'</span></div>';
+  if(!op){
+    h+='<div class="muted" style="margin-top:9px">先自己在心里说一遍区别，再翻开。</div>'+
+       '<div class="row" style="margin-top:9px"><button class="btn sm" data-act="flip" data-id="'+d.id+'">翻转 · 看区别</button></div>';
+  }else{
+    h+='<dl class="dc-f">'+
+      '<dt>区别维度</dt><dd>'+esc(d.dim)+'</dd>'+
+      '<dt>常见坑</dt><dd>'+esc(d.pit)+'</dd>'+
+      '<dt>触发信号</dt><dd>'+esc(d.sig)+'</dd></dl>'+
+      '<div class="keyline">口诀 · '+esc(d.key)+'</div>'+
+      '<div style="margin-top:6px">'+d.tag.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
+      quizHTML(d)+
+      '<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="flip" data-id="'+d.id+'">收起</button></div>';
+  }
+  return h+'</div>';
+}
+
+function confCard(){
+  var ks=Object.keys(S.conf);
+  var h='<div class="card"><div class="ct">混淆本</div>'+
+    '<div class="cs">'+(ks.length?ks.length+' 组 · 选错自动记入，次日回流观澜':'还空着 · 选错才会进来')+'</div>';
+  if(ks.length){
+    ks.forEach(function(k){
+      var d=DIFFS.filter(function(x){return x.id===k;})[0]; if(!d)return;
+      var c=S.conf[k];
+      h+='<div class="nw"><div class="nw-t">'+esc(d.a)+'／'+esc(d.b)+'</div>'+
+         '<div class="nw-k">错 '+c.n+' 次 · 下次 '+esc(c.next||'—')+'</div></div>';
+    });
+  }
+  return h+'</div>';
+}
+
+function viewQilu(){
+  var due=dueList();
+  var h='<div class="card" style="padding:13px 15px"><div class="row" style="justify-content:space-between;align-items:center">'+
+    '<div><div class="ct" style="font-size:14px">今日观澜</div>'+
+    '<div class="cs">'+(due.length?due.length+' 张到期，先清干净再学新的':'暂无到期 · 按自己的节奏看')+'</div></div>'+
+    (due.length?'<button class="btn pri sm" data-act="startDue">开始</button>':'')+'</div></div>';
+  DIFFS.forEach(function(d){ h+=diffCard(d); });
+  h+=confCard();
+  return h;
+}
+
+/* ================= 语料 ================= */
+function maskText(t,ws){
+  var out=esc(t);
+  ws.forEach(function(w){
+    out=out.split(esc(w)).join('<span class="mz">'+esc(w)+'</span>');
+  });
+  return out;
+}
+
+function viewYuliao(){
+  var h='';
+  CORPUS.forEach(function(c){
+    var rec=S.corpusDone[c.id]||{};
+    var rev=open['c_'+c.id];
+    h+='<div class="card"><div class="ct">'+esc(c.title)+'</div>'+
+      '<div class="cs">'+esc(c.juan)+' · 原理触发词典</div><div class="hr"></div>'+
+      '<div class="cs">材料信号</div><div class="dc-f">'+esc(c.sig)+'</div>';
+    if(!rev){
+      h+='<div class="cs" style="margin-top:13px">先自己写一遍原理</div>'+
+         '<textarea class="blank" data-act="cw" data-id="'+c.id+'" placeholder="不看原文，用自己的话写：实践和认识是什么关系">'+esc(S.bandage[c.id]||'')+'</textarea>'+
+         '<div class="row" style="margin-top:8px"><button class="btn pri sm" data-act="reveal" data-id="'+c.id+'">展开标准表达</button></div>';
+    }else{
+      h+='<div class="cs" style="margin-top:13px">原理 · 点遮住的词可揭开</div>'+
+         '<div class="mask" id="mk_'+c.id+'">'+maskText(c.princ,c.mask)+'</div>'+
+         '<div class="cs" style="margin-top:12px">答题金句</div>'+
+         '<div class="dc-f">'+esc(c.quote)+'</div>'+
+         '<div class="cs" style="margin-top:12px">边界反例</div>'+
+         '<div class="dc-f" style="color:#7A3A30">'+esc(c.edge)+'</div>'+
+         '<div class="row" style="margin-top:12px">'+
+           (rec.done?'<span class="seal big">澄明</span>':'<button class="btn pri sm" data-act="clr" data-id="'+c.id+'">已澄明 · +2</button>')+
+           '<button class="btn ghost sm" data-act="hide" data-id="'+c.id+'">再默一遍</button>'+
+         '</div>';
+    }
+    h+='</div>';
+  });
+  return h;
+}
+
+/* ================= 时政 ================= */
+function viewShizheng(){
+  var all=NEWS.concat(S.news);
+  var h='<div class="card"><div class="ct">观潮</div>'+
+    '<div class="cs">按月归档 · 只留真正会考的</div>';
+  all.forEach(function(n){
+    h+='<div class="nw"><div class="nw-m">'+esc(n.month)+'</div>'+
+       '<div class="nw-t">'+esc(n.topic)+'</div>'+
+       '<div class="nw-k">'+n.kw.map(function(k){return '<em>'+esc(k)+'</em>';}).join('')+'</div>'+
+       '<div class="nw-k">回卷 · '+esc(n.back)+'</div>'+
+       (n.note?'<div class="muted" style="margin-top:3px;font-size:11px">'+esc(n.note)+'</div>':'')+
+       '</div>';
+  });
+  h+='</div>';
+  h+='<div class="card"><div class="ct" style="font-size:14px">手动添一条</div>'+
+    '<div class="cs">低维护 · 想到就记，不追求全</div><div class="hr"></div>'+
+    '<input class="search" id="nm" placeholder="月份，如 2026-12">'+
+    '<input class="search" id="nt" placeholder="主题，如 中央经济工作会议">'+
+    '<input class="search" id="nk" placeholder="关键词，用顿号或逗号分开">'+
+    '<input class="search" id="nb" placeholder="链接回哪一卷，如 马原卷 · 矛盾分析法">'+
+    '<input class="search" id="nn" placeholder="备注（可空）">'+
+    '<button class="btn pri" data-act="addNews">存进观潮</button></div>';
+  return h;
+}
+
+/* ================= 演练 ================= */
+function viewYanlian(){
+  var h='';
+  DRILLS.forEach(function(d){
+    var rec=S.drill[d.id]||{steps:['','','',''],mine:'',saved:0};
+    S.drill[d.id]=rec;
+    var corp=CORPUS.filter(function(c){return c.id===d.corpus;})[0];
+    h+='<div class="card"><div class="ct">'+esc(d.title)+'</div>'+
+      '<div class="cs">'+esc(d.juan)+' · 主观题骨架</div><div class="hr"></div>'+
+      '<div class="dc-f" style="font-size:13px">'+esc(d.stem)+'</div>'+
+      '<div class="tl" style="margin-top:14px">';
+    d.steps.forEach(function(st,i){
+      h+='<div class="tn"><div class="tn-h" style="cursor:default">'+
+          '<span class="tn-y">'+(i+1)+'</span><span class="tn-e">'+esc(st.k)+'</span></div>'+
+          '<div class="tn-b" style="margin-left:0"><div class="muted" style="font-size:11.5px">'+esc(st.h)+'</div>'+
+          '<textarea class="blank" style="margin-top:7px;min-height:56px" data-act="step" data-id="'+d.id+'" data-i="'+i+'" placeholder="只写关键词，不写整句">'+esc(rec.steps[i]||'')+'</textarea>'+
+          '</div></div>';
+    });
+    h+='</div>';
+    if(corp){
+      h+='<div class="hr"></div><div class="cs">可引用语料</div>'+
+         '<div class="mask" style="margin-top:6px">'+esc(corp.quote)+'</div>'+
+         '<div class="cs" style="margin-top:10px">我的万能句 · 必须改写成自己的话</div>'+
+         '<textarea class="blank" data-act="mine" data-id="'+d.id+'" placeholder="把上面那句揉碎，用你说话的方式重写一遍">'+esc(rec.mine||'')+'</textarea>'+
+         '<div class="row" style="margin-top:9px">'+
+           '<button class="btn pri sm" data-act="saveDrill" data-id="'+d.id+'">保存骨架</button>'+
+           '<button class="btn sm" data-act="saveMine" data-id="'+d.id+'">存为万能句</button>'+
+         '</div>'+
+         (rec.saved?'<div style="margin-top:9px"><span class="seal">成章</span></div>':'');
+    }
+    h+='</div>';
+  });
+  return h;
+}
+
+/* ================= 复盘 ================= */
+function topConf(){
+  var best=null,bn=0,wk=weekKey(today());
+  Object.keys(S.conf).forEach(function(k){
+    var c=S.conf[k], n=(c.w&&c.w[wk])||0;
+    if(n>bn){bn=n;best=k;}
+  });
+  if(!best) return null;
+  var d=DIFFS.filter(function(x){return x.id===best;})[0];
+  return d?{d:d,n:bn}:null;
+}
+
+function viewFupan(){
+  var p=S.plan, tc=topConf(), h='';
+  h+='<div class="card"><div class="ct">本周观澜</div>'+
+     '<div class="cs">'+weekKey(today())+' · 一周只修一个点</div>';
+  if(p){
+    h+='<div class="hr"></div><div class="plan">'+
+      '<div class="plan-l">① 本周最高频混淆</div><div class="plan-v">'+esc(p.l1)+'</div>'+
+      '<div class="plan-l">② 最没理清的时间线</div><div class="plan-v">'+esc(p.l2)+'</div>'+
+      '<div class="plan-l">③ 可用语料一句</div><div class="plan-v">'+esc(p.l3)+'</div>'+
+      '<div class="plan-l">④ 下周只修一个点</div><div class="plan-v" style="color:#7A3A30;font-weight:600">'+esc(p.fix)+'</div>'+
+      '</div>'+
+      '<div class="row" style="margin-top:11px"><button class="btn sm" data-act="replan">重填本周</button></div>';
+  }else{
+    h+='<div class="hr"></div>'+
+      '<div class="cs">① 本周最高频混淆</div>'+
+      '<div class="mask" style="margin-top:5px">'+(tc?(esc(tc.d.a)+'／'+esc(tc.d.b)+' · 本周错 '+tc.n+' 次'):'本周没有记错，跳过')+'</div>'+
+      '<div class="cs" style="margin-top:12px">② 最没理清的时间线</div>'+
+      '<input class="search" id="fl2" style="margin-top:5px" placeholder="如：土地政策 1953 和 1978 分不清">'+
+      '<div class="cs" style="margin-top:10px">③ 本周能用上的一句语料</div>'+
+      '<input class="search" id="fl3" style="margin-top:5px" placeholder="从语料页挑一句，抄半句就够">'+
+      '<div class="cs" style="margin-top:10px">④ 下周只修一个点</div>'+
+      '<input class="search" id="fl4" style="margin-top:5px" placeholder="具体到能做完，如：把土地政策四个节点默一遍">'+
+      '<div class="row" style="margin-top:11px"><button class="btn pri" data-act="savePlan">生成处方</button></div>';
+  }
+  h+='</div>';
+  h+='<div class="card"><div class="ct" style="font-size:14px">这周做了什么</div><div class="cs">只呈现事实，不打分</div>'+
+     '<div class="hr"></div>'+factList()+'</div>';
+  return h;
+}
+
+function factList(){
+  var wk=weekKey(today()), rows=[], i;
+  var n=0;
+  for(i=0;i<7;i++){
+    var d=addDays(today(),-i);
+    if(weekKey(d)===wk){ var lg=S.log[d]; if(lg) n+=lg.n; }
+  }
+  rows.push(['本周动作', n?n+' 次（辨析 / 默写 / 回忆）':'还没有记录']);
+  var doneTl=Object.keys(S.tlDone).length, doneC=0;
+  Object.keys(S.corpusDone).forEach(function(k){ if(S.corpusDone[k].done)doneC++; });
+  rows.push(['时间轴节点', doneTl+' / '+TL.reduce(function(a,t){return a+t.nodes.length;},0)]);
+  rows.push(['语料澄明', doneC+' / '+CORPUS.length]);
+  rows.push(['混淆本', Object.keys(S.conf).length+' 组']);
+  return rows.map(function(r){
+    return '<div class="nw"><div class="nw-t" style="font-size:12.5px">'+esc(r[0])+'</div>'+
+           '<div class="nw-k">'+esc(r[1])+'</div></div>';
+  }).join('');
+}
+
+/* ================= 渲染 ================= */
+function render(){
+  var el=document.getElementById('view');
+  if(VIEW==='lantu') el.innerHTML=viewLantu();
+  else if(VIEW==='qilu') el.innerHTML=viewQilu();
+  else if(VIEW==='yuliao') el.innerHTML=viewYuliao();
+  else if(VIEW==='shizheng') el.innerHTML=viewShizheng();
+  else if(VIEW==='yanlian') el.innerHTML=viewYanlian();
+  else el.innerHTML=viewFupan();
+  paintHead();
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
+    b.classList.toggle('on',b.getAttribute('data-v')===VIEW);
+  });
+}
+
+function go(v){
+  VIEW=v; render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= 交互 ================= */
+document.getElementById('view').addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t) return;
+  var a=t.getAttribute('data-act');
+  var id=t.getAttribute('data-id'), k=t.getAttribute('data-k'), i=t.getAttribute('data-i');
+
+  if(a==='tn'){
+    open[k]=!open[k];
+    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+    render(); return;
+  }
+  if(a==='tlDone'){
+    if(S.tlDone[k]) return;
+    S.tlDone[k]=1; S.clr+=1; markDay(); save(); stamp('理脉',1); render(); return;
+  }
+  if(a==='flip'){
+    open[id]=!open[id]; render(); return;
+  }
+  if(a==='pick'){
+    if(qz[id]) return;
+    var d=DIFFS.filter(function(x){return x.id===id;})[0]; if(!d) return;
+    var pick=+i, bad=d.quiz.bad, rec=S.diffDone[id]||{};
+    qz[id]={picked:pick};
+    if(pick===bad){
+      S.clr+=2; markDay();
+      S.diffDone[id]={ok:1,last:today(),next:addDays(today(),3)};
+      if(S.conf[id]) S.conf[id].fixed=(S.conf[id].fixed||0)+1;
+      save(); stamp('辨明',2);
+    }else{
+      var wk=weekKey(today());
+      var c=S.conf[id]||{n:0,w:{},next:''};
+      c.n++; c.w[wk]=(c.w[wk]||0)+1; c.last=today(); c.next=addDays(today(),1);
+      c.tag=(d.tag&&d.tag[0])||'';
+      S.conf[id]=c;
+      S.diffDone[id]={ok:0,last:today(),next:addDays(today(),1)};
+      save();
+      toast('没认出来 · 已进混淆本，明天观澜');
+    }
+    render(); return;
+  }
+  if(a==='retry'){
+    delete qz[id]; render(); return;
+  }
+  if(a==='startDue'||a==='goq'){
+    var due=dueList();
+    if(!due.length){ toast('暂无到期'); go('qilu'); return; }
+    var first=due[0];
+    open[first.id]=true; go('qilu');
+    setTimeout(function(){
+      var el=document.querySelector('.dc[data-did="'+first.id+'"]');
+      if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+    },120);
+    return;
+  }
+  if(a==='reveal'){ open['c_'+id]=true; render(); return; }
+  if(a==='hide'){ delete open['c_'+id]; render(); return; }
+  if(a==='clr'){
+    if(S.corpusDone[id]&&S.corpusDone[id].done){ toast('已经澄明了'); return; }
+    S.corpusDone[id]={done:1,last:today()};
+    S.clr+=2; markDay(); save(); stamp('澄明',2); render(); return;
+  }
+  if(a==='addNews'){
+    var m=document.getElementById('nm'), tt=document.getElementById('nt'),
+        kk=document.getElementById('nk'), bb=document.getElementById('nb'),
+        nn=document.getElementById('nn');
+    if(!tt.value.trim()){ toast('主题不能空'); return; }
+    S.news.push({
+      id:'u'+Date.now(), month:m.value.trim()||today().slice(0,7),
+      topic:tt.value.trim(),
+      kw:kk.value.split(/[、,，\s]+/).filter(Boolean),
+      back:bb.value.trim()||'—', note:nn.value.trim()
+    });
+    save(); render(); toast('已入观潮'); return;
+  }
+  if(a==='saveDrill'){
+    var rec=S.drill[id]; if(!rec) return;
+    rec.saved=1; save(); toast('骨架已存'); render(); return;
+  }
+  if(a==='saveMine'){
+    var rec2=S.drill[id]||{}; var mine=(rec2.mine||'').trim();
+    if(mine.length<12){ toast('至少写够一句完整的'); return; }
+    var corp=CORPUS.filter(function(c){return c.id===(DRILLS.filter(function(x){return x.id===id;})[0]||{}).corpus;})[0];
+    if(corp && tooSimilar(mine,corp.quote)){
+      toast('太像原文了 · 用自己的话再说一遍'); return;
+    }
+    rec2.saved=1; save(); toast('存好了 · 这是你的话'); render(); return;
+  }
+  if(a==='savePlan'){
+    var l2=document.getElementById('fl2').value.trim();
+    var l3=document.getElementById('fl3').value.trim();
+    var l4=document.getElementById('fl4').value.trim();
+    if(!l4){ toast('第 4 行必须写：下周只修的那一个点'); return; }
+    var tc=topConf();
+    S.plan={
+      week:weekKey(today()), at:today(),
+      l1:tc?(tc.d.a+'／'+tc.d.b+'（本周错 '+tc.n+' 次）'):'本周没有记错',
+      l2:l2||'（没填，先空着）',
+      l3:l3||'（没填，下周再挑）',
+      fix:l4
+    };
+    save(); render(); toast('处方已存 · 澜图顶部只显示这一条'); return;
+  }
+  if(a==='replan'){
+    if(!confirm('重填本周处方？原来的会被覆盖。')) return;
+    S.plan=null; save(); render(); return;
+  }
+  if(a==='juan'){
+    var n=t.getAttribute('data-n');
+    toast(n+' · 首版只有样卡，'+n+'更多内容等主线走完再开');
+    return;
+  }
+});
+
+/* 输入实时落盘，避免重渲染丢字 */
+document.getElementById('view').addEventListener('input',function(e){
+  var t=e.target; var a=t.getAttribute && t.getAttribute('data-act');
+  if(!a) return;
+  var id=t.getAttribute('data-id');
+  if(a==='cw'){ S.bandage[id]=t.value; save(); }
+  if(a==='step'){
+    var i2=+t.getAttribute('data-i');
+    var dr=S.drill[id]||{steps:['','','','']};
+    if(!dr.steps) dr.steps=['','','',''];
+    dr.steps[i2]=t.value;
+    S.drill[id]=dr; save();
+  }
+  if(a==='mine'){
+    var dr2=S.drill[id]||{steps:['','','','']};
+    dr2.mine=t.value; S.drill[id]=dr2; save();
+  }
+});
+
+/* 遮罩词揭开 */
+document.getElementById('view').addEventListener('click',function(e){
+  if(e.target.classList && e.target.classList.contains('mz')){
+    e.target.classList.add('open');
+  }
+});
+
+function tooSimilar(a,b){
+  var A=a.replace(/\s/g,''), B=b.replace(/\s/g,'');
+  if(A.length<6) return false;
+  var hit=0;
+  for(var i=0;i+8<=B.length;i+=4){
+    if(A.indexOf(B.substr(i,8))>=0) hit++;
+  }
+  return hit>=3;
+}
+
+/* ================= 标签切换 ================= */
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b) return;
+  go(b.getAttribute('data-v'));
+});
+
+/* ================= 抽屉：目录 / 备份 / 体检 ================= */
+var sheet=document.getElementById('sheet'), sheetBody=document.getElementById('sheetBody');
+function openSheet(html){ sheetBody.innerHTML=html; sheet.classList.add('on'); }
+function closeSheet(){ sheet.classList.remove('on'); }
+sheet.addEventListener('click',function(e){
+  if(e.target.getAttribute && e.target.getAttribute('data-close')) closeSheet();
+});
+
+function entryIndex(){
+  var rows=[];
+  TL.forEach(function(t){ t.nodes.forEach(function(n,i){
+    rows.push({k:'澜图 · '+t.title, t:n.y+' '+n.e, v:'lantu', hit:t.title+n.e+n.pos+n.kw.join('')});
+  });});
+  DIFFS.forEach(function(d){
+    rows.push({k:'歧路 · '+d.a+'／'+d.b, t:d.dim.slice(0,22)+'…', v:'qilu', hit:d.a+d.b+d.dim+d.pit+d.key+d.tag.join('')});
+  });
+  CORPUS.forEach(function(c){
+    rows.push({k:'语料 · '+c.title, t:c.princ.slice(0,22)+'…', v:'yuliao', hit:c.title+c.sig+c.princ+c.quote});
+  });
+  NEWS.concat(S.news).forEach(function(n){
+    rows.push({k:'时政 · '+n.month, t:n.topic, v:'shizheng', hit:n.topic+n.kw.join('')+(n.note||'')});
+  });
+  DRILLS.forEach(function(d){
+    rows.push({k:'演练 · '+d.title, t:d.stem.slice(0,22)+'…', v:'yanlian', hit:d.title+d.stem});
+  });
+  return rows;
+}
+
+function chkList(){
+  var items=[], raw=localStorage.getItem(KEY);
+  var ok1=false; try{ JSON.parse(raw||'null'); ok1=!!raw; }catch(e){}
+  items.push([!!ok1,'本地存储可读']);
+
+  var ids={},dup=0;
+  DIFFS.forEach(function(d){ if(ids[d.id])dup++; ids[d.id]=1; });
+  CORPUS.forEach(function(c){ if(ids[c.id])dup++; ids[c.id]=1; });
+  items.push([dup===0,'卡 id 无重复'+(dup?' · 重 '+dup:'')]);
+
+  var miss=0;
+  DIFFS.forEach(function(d){ if(!d.dim||!d.pit||!d.key||!d.sig||!d.quiz)miss++; });
+  items.push([miss===0,'辨析字段完整'+(miss?' · 缺 '+miss:'')]);
+
+  var badDate=0, t=today();
+  Object.keys(S.diffDone).forEach(function(k){
+    var n=S.diffDone[k].next;
+    if(n&&!/^\d{4}-\d{2}-\d{2}$/.test(n)) badDate++;
+  });
+  items.push([badDate===0,'到期日格式合法'+(badDate?' · 异常 '+badDate:'')]);
+
+  var orphan=Object.keys(S.conf).filter(function(k){
+    return !DIFFS.some(function(d){return d.id===k;});
+  }).length;
+  items.push([orphan===0,'混淆本无孤儿'+(orphan?' · 孤儿 '+orphan:'')]);
+
+  var ssum=0; Object.keys(S.stamps).forEach(function(k){ ssum+=S.stamps[k]; });
+  items.push([S.clr>=ssum*1,'澄明度与印章自洽（'+S.clr+' / '+ssum+' 枚）']);
+
+  var pOk=!S.plan||(S.plan.fix&&S.plan.fix.length>0);
+  items.push([!!pOk,'处方四行完整']);
+
+  var drillOk=DRILLS.every(function(d){
+    return !d.corpus||CORPUS.some(function(c){return c.id===d.corpus;});
+  });
+  items.push([drillOk,'演练引用的语料存在']);
+
+  return items;
+}
+
+function openMore(){
+  var rows=entryIndex();
+  var h='<div class="sheet-h"><b>目录 · 备份 · 体检</b><button data-close="1">×</button></div>'+
+    '<input class="search" id="qin" placeholder="搜卡：土地 / 标志 / 实践 / 试点">'+
+    '<div id="qres">'+rows.slice(0,6).map(resHTML).join('')+'</div>'+
+    '<div class="hr"></div>'+
+    '<div class="row"><button class="btn" data-act2="json">导出 JSON</button>'+
+    '<button class="btn" data-act2="md">导出 Markdown</button>'+
+    '<button class="btn" data-act2="imp">导入 JSON</button></div>'+
+    '<input type="file" id="impf" accept=".json,application/json" style="display:none">'+
+    '<div class="hr"></div><div class="ct" style="font-size:14px">体检</div>'+
+    '<div class="cs">只报告，不自动改</div><div style="margin-top:8px">'+
+    chkList().map(function(c){
+      return '<div class="chk '+(c[0]?'ok':'no')+'"><i>'+(c[0]?'✓':'!')+'</i><span>'+esc(c[1])+'</span></div>';
+    }).join('')+'</div>';
+  openSheet(h);
+
+  var q=document.getElementById('qin');
+  var box=document.getElementById('qres');
+  q.addEventListener('input',function(){
+    var v=q.value.trim(); if(!v){ box.innerHTML=rows.slice(0,6).map(resHTML).join(''); return; }
+    var hit=rows.filter(function(r){ return (r.hit||'').indexOf(v)>=0; }).slice(0,12);
+    box.innerHTML=hit.length?hit.map(resHTML).join(''):'<div class="empty">没有匹配 · 换个词试试</div>';
+  });
+  box.addEventListener('click',function(e){
+    var r=e.target.closest('.res'); if(!r) return;
+    var v=r.getAttribute('data-v'); closeSheet(); go(v);
+  });
+
+  var impf=document.getElementById('impf');
+  if(impf) impf.addEventListener('change',function(){
+    var file=this.files&&this.files[0]; if(!file) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var st=null;
+      try{
+        var o=JSON.parse(rd.result);
+        st=(o&&o.state)?o.state:o;
+      }catch(e){ st=null; }
+      if(!st||typeof st!=='object'||Array.isArray(st)||
+         !(typeof st.clr==='number'||st.stamps||st.tlDone||st.diffDone)){
+        toast('导入失败 · 不是青简备份文件'); return;
+      }
+      if(!confirm('导入会覆盖这台设备上的现有记录，确定？')) return;
+      try{
+        localStorage.setItem(KEY,JSON.stringify(st));
+      }catch(e){ toast('本地存储写不进去'); return; }
+      S=load(); save(); closeSheet(); render();
+      toast('已导入 · 澄明度 '+S.clr);
+    };
+    rd.readAsText(file);
+  });
+}
+
+function resHTML(r){
+  return '<div class="res" data-v="'+r.v+'"><em>'+esc(r.k)+'</em>'+esc(r.t)+'</div>';
+}
+
+document.getElementById('more').addEventListener('click',openMore);
+
+sheetBody.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act2]'); if(!b) return;
+  var a=b.getAttribute('data-act2');
+  if(a==='json') exportJSON();
+  if(a==='md') exportMD();
+  if(a==='imp'){
+    var f=document.getElementById('impf');
+    if(f){ f.value=''; f.click(); }
+  }
+});
+
+/* ================= 导出 ================= */
+function dl(text,name,type){
+  var blob=new Blob([text],{type:type+';charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },3000);
+}
+function exportJSON(){
+  dl(JSON.stringify({
+    app:'青简·观澜', v:1, at:new Date().toISOString(),
+    state:S, dict:{juan:JUAN,tl:TL,diff:DIFFS,corpus:CORPUS,news:NEWS,drill:DRILLS}
+  },null,2),'青简观澜-'+today()+'.json','application/json');
+  toast('JSON 已下载');
+}
+
+function exportMD(){
+  var L=[], t=today();
+  L.push('# 青简·观澜 · 备份');
+  L.push('');
+  L.push('导出日期：'+t+'　澄明度：'+S.clr+'　印章：'+
+    (Object.keys(S.stamps).filter(function(k){return S.stamps[k]>0;})
+      .map(function(k){return k+'×'+S.stamps[k];}).join('、')||'无'));
+  L.push('');
+  if(S.plan){
+    L.push('## 本周观澜处方（'+S.plan.week+'）');
+    L.push('');
+    L.push('1. 本周最高频混淆：'+S.plan.l1);
+    L.push('2. 最没理清的时间线：'+S.plan.l2);
+    L.push('3. 可用语料一句：'+S.plan.l3);
+    L.push('4. 下周只修一个点：**'+S.plan.fix+'**');
+    L.push('');
+  }
+  L.push('## 混淆本');
+  L.push('');
+  var ck=Object.keys(S.conf);
+  if(!ck.length) L.push('- 空');
+  ck.forEach(function(k){
+    var d=DIFFS.filter(function(x){return x.id===k;})[0]; if(!d)return;
+    L.push('- '+d.a+'／'+d.b+'　错 '+S.conf[k].n+' 次　下次 '+S.conf[k].next+'　错因：'+(S.conf[k].tag||'—'));
+  });
+  L.push('');
+  L.push('## 澜图 · 时间轴');
+  TL.forEach(function(x){
+    L.push('');
+    L.push('### '+x.title+'（'+x.juan+'）');
+    x.nodes.forEach(function(n,i){
+      L.push('- '+n.y+' '+n.e+(S.tlDone[x.id+'_'+i]?'　✓已回忆':''));
+      L.push('  - 定位：'+n.pos);
+      L.push('  - 关键词：'+n.kw.join('、'));
+      L.push('  - 易混：'+n.mix);
+    });
+  });
+  L.push('');
+  L.push('## 语料');
+  CORPUS.forEach(function(c){
+    var d=S.corpusDone[c.id];
+    L.push('');
+    L.push('### '+c.title+(d&&d.done?'　澄明':''));
+    L.push('- 材料信号：'+c.sig);
+    L.push('- 原理：'+c.princ);
+    L.push('- 金句：'+c.quote);
+    L.push('- 边界：'+c.edge);
+  });
+  L.push('');
+  L.push('## 时政');
+  NEWS.concat(S.news).forEach(function(n){
+    L.push('- '+n.month+'　'+n.topic+'　['+n.kw.join('、')+']　回卷：'+n.back+(n.note?'　备注：'+n.note:''));
+  });
+  L.push('');
+  L.push('## 演练');
+  DRILLS.forEach(function(d){
+    var r=S.drill[d.id]||{steps:[],mine:''};
+    L.push('');
+    L.push('### '+d.title);
+    L.push('题干：'+d.stem);
+    d.steps.forEach(function(s,i){ L.push((i+1)+'. '+s.k+'：'+(r.steps&&r.steps[i]?r.steps[i]:'（未填）')); });
+    if(r.mine) L.push('我的万能句：'+r.mine);
+  });
+  L.push('');
+  L.push('---');
+  L.push('只呈现事实，不打分。断卡顺延，不扣分。');
+  dl(L.join('\n'),'青简观澜-'+t+'.md','text/markdown');
+  toast('Markdown 已下载');
+}
+
+/* ================= 启动 ================= */
+paintHead();
+render();
+
+</script>
+</body>
+</html>
